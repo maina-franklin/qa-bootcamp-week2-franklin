@@ -54,7 +54,7 @@ test('create a cart, add a product, remove it, and verify the cart is empty', as
   expect(readResponse.status()).toBe(200);
 
   const cart = await readResponse.json();
-  expect(cart.cart_items).toHaveLength(1);
+  expect(cart.cart_items).toHaveLength(0);
 });
 
   test('create a cart, add a product, and read it back', async ({ request }) => {
