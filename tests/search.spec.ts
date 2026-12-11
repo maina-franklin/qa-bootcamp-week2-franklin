@@ -7,11 +7,10 @@ test('search for pliers returns only products with pliers in the name', async ({
   await searchPage.goto();
   await searchPage.search('pliers');
 
-  await expect(async () => {
-    const names = await searchPage.getProductNames();
-    expect(names.length).toBeGreaterThan(0);
-    for (const name of names) {
-      expect(name.toLowerCase()).toContain('pliers');
-    }
-  }).toPass({ timeout: 20000 });
+  await expect(searchPage.productNames.filter({ hasNotText: /pliers/i })).toHaveCount(0, { timeout: 20000 });
+  await expect(searchPage.productNames.first()).toContainText(/pliers/i, { timeout: 20000 });
+
+  for (const name of await searchPage.getProductNames()) {
+    expect(name.toLowerCase()).toContain('pliers');
+  }
 });

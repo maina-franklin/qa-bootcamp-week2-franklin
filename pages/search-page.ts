@@ -10,7 +10,7 @@ export class SearchPage {
     this.page = page;
     this.searchBox = page.getByRole('textbox', { name: 'Search' });
     this.searchButton = page.getByRole('button', { name: 'Search' });
-    this.productNames = page.getByRole('heading', { level: 5 });
+    this.productNames = page.locator('[data-test="product-name"]');
   }
 
   async goto() {
@@ -24,6 +24,6 @@ export class SearchPage {
 
   async getProductNames(): Promise<string[]> {
     const names = await this.productNames.allTextContents();
-    return names.map((name) => name.trim()).filter((name) => name !== '');
+    return names.map((name) => name.trim());
   }
 }
