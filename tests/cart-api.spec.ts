@@ -1,6 +1,5 @@
-import { test, expect, type APIRequestContext } from '@playwright/test';
-
-const API = 'https://api.practicesoftwaretesting.com';
+﻿import { test, expect, type APIRequestContext } from '@playwright/test';
+import { API } from './api-url';
 
 async function getFirstProductId(request: APIRequestContext): Promise<string> {
   const response = await request.get(`${API}/products`);
@@ -12,7 +11,7 @@ async function getFirstProductId(request: APIRequestContext): Promise<string> {
 test.describe('cart API', () => {
   let cartId: string | undefined;
 
-   test.afterEach(async ({ request }) => {
+  test.afterEach(async ({ request }) => {
     if (cartId) {
       const response = await request.delete(`${API}/carts/${cartId}`);
       expect(response.status()).toBe(204);
@@ -39,6 +38,8 @@ test.describe('cart API', () => {
     const readResponse = await request.get(`${API}/carts/${cartId}`);
     expect(readResponse.status()).toBe(200);
     const cart = await readResponse.json();
+    expect(cart.cart_items).toHaveLength(1);
+    expect(cart.cart_items[0].product_id).toBe(productId);
     expect(cart.cart_items[0].quantity).toBe(1);
   });
 
