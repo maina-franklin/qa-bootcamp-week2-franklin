@@ -1,4 +1,4 @@
-import { type Locator, type Page } from '@playwright/test';
+﻿import { expect, type Locator, type Page } from '@playwright/test';
 
 export class SearchPage {
   readonly page: Page;
@@ -17,7 +17,9 @@ export class SearchPage {
   }
 
   async goto() {
-    await this.page.goto('https://practicesoftwaretesting.com/');
+    await this.page.goto('/');
+    // Wait for the first product list, so it cannot overwrite the search results later
+    await expect(this.productNames.first()).toBeVisible({ timeout: 30000 });
   }
 
   async search(term: string) {
