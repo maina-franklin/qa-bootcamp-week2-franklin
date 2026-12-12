@@ -1,4 +1,4 @@
-import { type Locator, type Page } from '@playwright/test';
+﻿import { expect, type Locator, type Page } from '@playwright/test';
 
 export class SearchPage {
   readonly page: Page;
@@ -10,11 +10,16 @@ export class SearchPage {
     this.page = page;
     this.searchBox = page.getByRole('textbox', { name: 'Search' });
     this.searchButton = page.getByRole('button', { name: 'Search' });
-    this.productNames = page.getByRole('heading', { level: 5 });
+    this.productNames = page
+      .getByRole('link')
+      .filter({ has: page.getByRole('button', { name: 'Compare' }) })
+      .getByRole('heading', { level: 5 });
   }
 
   async goto() {
-    await this.page.goto('https://practicesoftwaretesting.com/');
+    await this.page.goto('/');
+    // Wait for the first product list, so it cannot overwrite the search results later
+    await expect(this.productNames.first()).toBeVisible({ timeout: 30000 });
   }
 
   async search(term: string) {
