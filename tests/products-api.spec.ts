@@ -1,7 +1,8 @@
-import { test, expect } from '@playwright/test';
+﻿import { test, expect } from '@playwright/test';
+import { API } from './api-url';
 
 test('GET products returns 200 and a list of products', async ({ request }) => {
-  const response = await request.get('https://api.practicesoftwaretesting.com/products');
+  const response = await request.get(`${API}/products`);
 
   expect(response.status()).toBe(200);
 
